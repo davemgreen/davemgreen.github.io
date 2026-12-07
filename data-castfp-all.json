@@ -8035,7 +8035,7 @@
   "size": 9,
   "gisize": 11,
   "asm": "mov x8, v0.d[1]\nscvtf s0, d0\nscvtf s2, x8\nmov x8, v1.d[1]\nmov v0.s[1], v2.s[0]\nscvtf s2, d1\nscvtf s1, x8\nmov v0.s[2], v2.s[0]\nmov v0.s[3], v1.s[0]\nret",
-  "giasm": "mov x8, v0.d[1]\nfmov x9, d0\nscvtf s0, x9\nmov x9, v1.d[1]\nscvtf s2, x8\nfmov x8, d1\nscvtf s1, x8\nmov v0.s[1], v2.s[0]\nscvtf s2, x9\nmov v0.s[2], v1.s[0]\nmov v0.s[3], v2.s[0]\nret",
+  "giasm": "mov x8, v0.d[1]\nfmov x9, d0\nscvtf s0, x9\nscvtf s2, x8\nfmov x8, d1\nscvtf s3, x8\nmov x8, v1.d[1]\nmov v0.s[1], v2.s[0]\nscvtf s1, x8\nmov v0.s[2], v3.s[0]\nmov v0.s[3], v1.s[0]\nret",
   "ll": "define <4 x float> @test(<4 x i64> %a) {\n  %r = sitofp <4 x i64> %a to <4 x float>\n  ret <4 x float> %r\n}",
   "costoutput": "Printing analysis 'Cost Model Analysis' for function 'test':\nCost Model: Found costs of RThru:18 CodeSize:11 Lat:18 SizeLat:18 for:   %r = sitofp <4 x i64> %a to <4 x float>\nCost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for:   ret <4 x float> %r"
  },
@@ -8095,7 +8095,7 @@
   "size": 18,
   "gisize": 22,
   "asm": "mov x8, v2.d[1]\nmov x9, v0.d[1]\nscvtf s0, d0\nscvtf s2, d2\nscvtf s4, x9\nscvtf s5, x8\nmov x8, v1.d[1]\nscvtf s1, d1\nmov x9, v3.d[1]\nmov v0.s[1], v4.s[0]\nmov v2.s[1], v5.s[0]\nscvtf s4, d3\nscvtf s3, x8\nmov v0.s[2], v1.s[0]\nmov v2.s[2], v4.s[0]\nscvtf s1, x9\nmov v2.s[3], v1.s[0]\nmov v0.s[3], v3.s[0]\nmov v1.16b, v2.16b\nret",
-  "giasm": "fmov x10, d0\nmov x9, v2.d[1]\nmov x8, v0.d[1]\nscvtf s0, x10\nfmov x10, d2\nscvtf s5, x9\nfmov x9, d1\nscvtf s4, x8\nmov x8, v1.d[1]\nscvtf s2, x10\nfmov x10, d3\nscvtf s1, x9\nmov x9, v3.d[1]\nmov v0.s[1], v4.s[0]\nscvtf s3, x10\nscvtf s4, x8\nmov v2.s[1], v5.s[0]\nscvtf s5, x9\nmov v0.s[2], v1.s[0]\nmov v2.s[2], v3.s[0]\nmov v0.s[3], v4.s[0]\nmov v2.s[3], v5.s[0]\nmov v1.16b, v2.16b\nret",
+  "giasm": "fmov x10, d0\nmov x9, v2.d[1]\nmov x8, v0.d[1]\nscvtf s0, x10\nfmov x10, d2\nscvtf s5, x9\nscvtf s4, x8\nfmov x8, d1\nfmov x9, d3\nscvtf s2, x10\nscvtf s6, x8\nmov x8, v1.d[1]\nscvtf s1, x9\nmov x9, v3.d[1]\nmov v0.s[1], v4.s[0]\nmov v2.s[1], v5.s[0]\nscvtf s3, x8\nscvtf s4, x9\nmov v0.s[2], v6.s[0]\nmov v2.s[2], v1.s[0]\nmov v0.s[3], v3.s[0]\nmov v2.s[3], v4.s[0]\nmov v1.16b, v2.16b\nret",
   "ll": "define <8 x float> @test(<8 x i64> %a) {\n  %r = sitofp <8 x i64> %a to <8 x float>\n  ret <8 x float> %r\n}",
   "costoutput": "Printing analysis 'Cost Model Analysis' for function 'test':\nCost Model: Found costs of RThru:36 CodeSize:22 Lat:36 SizeLat:36 for:   %r = sitofp <8 x i64> %a to <8 x float>\nCost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for:   ret <8 x float> %r"
  },
@@ -9835,7 +9835,7 @@
   "size": 9,
   "gisize": 11,
   "asm": "mov x8, v0.d[1]\nucvtf s0, d0\nucvtf s2, x8\nmov x8, v1.d[1]\nmov v0.s[1], v2.s[0]\nucvtf s2, d1\nucvtf s1, x8\nmov v0.s[2], v2.s[0]\nmov v0.s[3], v1.s[0]\nret",
-  "giasm": "mov x8, v0.d[1]\nfmov x9, d0\nucvtf s0, x9\nmov x9, v1.d[1]\nucvtf s2, x8\nfmov x8, d1\nucvtf s1, x8\nmov v0.s[1], v2.s[0]\nucvtf s2, x9\nmov v0.s[2], v1.s[0]\nmov v0.s[3], v2.s[0]\nret",
+  "giasm": "mov x8, v0.d[1]\nfmov x9, d0\nucvtf s0, x9\nucvtf s2, x8\nfmov x8, d1\nucvtf s3, x8\nmov x8, v1.d[1]\nmov v0.s[1], v2.s[0]\nucvtf s1, x8\nmov v0.s[2], v3.s[0]\nmov v0.s[3], v1.s[0]\nret",
   "ll": "define <4 x float> @test(<4 x i64> %a) {\n  %r = uitofp <4 x i64> %a to <4 x float>\n  ret <4 x float> %r\n}",
   "costoutput": "Printing analysis 'Cost Model Analysis' for function 'test':\nCost Model: Found costs of RThru:18 CodeSize:11 Lat:18 SizeLat:18 for:   %r = uitofp <4 x i64> %a to <4 x float>\nCost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for:   ret <4 x float> %r"
  },
@@ -9895,7 +9895,7 @@
   "size": 18,
   "gisize": 22,
   "asm": "mov x8, v2.d[1]\nmov x9, v0.d[1]\nucvtf s0, d0\nucvtf s2, d2\nucvtf s4, x9\nucvtf s5, x8\nmov x8, v1.d[1]\nucvtf s1, d1\nmov x9, v3.d[1]\nmov v0.s[1], v4.s[0]\nmov v2.s[1], v5.s[0]\nucvtf s4, d3\nucvtf s3, x8\nmov v0.s[2], v1.s[0]\nmov v2.s[2], v4.s[0]\nucvtf s1, x9\nmov v2.s[3], v1.s[0]\nmov v0.s[3], v3.s[0]\nmov v1.16b, v2.16b\nret",
-  "giasm": "fmov x10, d0\nmov x9, v2.d[1]\nmov x8, v0.d[1]\nucvtf s0, x10\nfmov x10, d2\nucvtf s5, x9\nfmov x9, d1\nucvtf s4, x8\nmov x8, v1.d[1]\nucvtf s2, x10\nfmov x10, d3\nucvtf s1, x9\nmov x9, v3.d[1]\nmov v0.s[1], v4.s[0]\nucvtf s3, x10\nucvtf s4, x8\nmov v2.s[1], v5.s[0]\nucvtf s5, x9\nmov v0.s[2], v1.s[0]\nmov v2.s[2], v3.s[0]\nmov v0.s[3], v4.s[0]\nmov v2.s[3], v5.s[0]\nmov v1.16b, v2.16b\nret",
+  "giasm": "fmov x10, d0\nmov x9, v2.d[1]\nmov x8, v0.d[1]\nucvtf s0, x10\nfmov x10, d2\nucvtf s5, x9\nucvtf s4, x8\nfmov x8, d1\nfmov x9, d3\nucvtf s2, x10\nucvtf s6, x8\nmov x8, v1.d[1]\nucvtf s1, x9\nmov x9, v3.d[1]\nmov v0.s[1], v4.s[0]\nmov v2.s[1], v5.s[0]\nucvtf s3, x8\nucvtf s4, x9\nmov v0.s[2], v6.s[0]\nmov v2.s[2], v1.s[0]\nmov v0.s[3], v3.s[0]\nmov v2.s[3], v4.s[0]\nmov v1.16b, v2.16b\nret",
   "ll": "define <8 x float> @test(<8 x i64> %a) {\n  %r = uitofp <8 x i64> %a to <8 x float>\n  ret <8 x float> %r\n}",
   "costoutput": "Printing analysis 'Cost Model Analysis' for function 'test':\nCost Model: Found costs of RThru:36 CodeSize:22 Lat:36 SizeLat:36 for:   %r = uitofp <8 x i64> %a to <8 x float>\nCost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for:   ret <8 x float> %r"
  },
