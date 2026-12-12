@@ -14392,9 +14392,9 @@
   "thru": 5,
   "lat": 5,
   "sizelat": 5,
-  "size": 7,
+  "size": 3,
   "gisize": 7,
-  "asm": "neg w8, w1\nand w9, w0, #0xff\nand w10, w1, #0x7\nand w8, w8, #0x7\nlsr w9, w9, w10\nlsl w8, w0, w8\norr w0, w9, w8\nret",
+  "asm": "bfi w0, w0, #8, #24\nand w8, w1, #0x7\nlsr w0, w0, w8\nret",
   "giasm": "neg x8, x1\nand x9, x1, #0x7\nand w10, w0, #0xff\nand x8, x8, #0x7\nlsr w9, w10, w9\nlsl w8, w0, w8\norr w0, w9, w8\nret",
   "ll": "define i8 @test(i8 %a, i8 %b) {\n  %r = call i8 @llvm.fshr(i8 %a, i8 %a, i8 %b)\n  ret i8 %r\n}",
   "costoutput": "Printing analysis 'Cost Model Analysis' for function 'test':\nCost Model: Found costs of 5 for:   %r = call i8 @llvm.fshr.i8(i8 %a, i8 %a, i8 %b)\nCost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for:   ret i8 %r"
@@ -14422,9 +14422,9 @@
   "thru": 5,
   "lat": 5,
   "sizelat": 5,
-  "size": 7,
+  "size": 2,
   "gisize": 7,
-  "asm": "neg w8, w1\nand w9, w0, #0xffff\nand w10, w1, #0xf\nand w8, w8, #0xf\nlsr w9, w9, w10\nlsl w8, w0, w8\norr w0, w9, w8\nret",
+  "asm": "bfi w0, w0, #16, #16\nror w0, w0, w1\nret",
   "giasm": "neg x8, x1\nand x9, x1, #0xf\nand w10, w0, #0xffff\nand x8, x8, #0xf\nlsr w9, w10, w9\nlsl w8, w0, w8\norr w0, w9, w8\nret",
   "ll": "define i16 @test(i16 %a, i16 %b) {\n  %r = call i16 @llvm.fshr(i16 %a, i16 %a, i16 %b)\n  ret i16 %r\n}",
   "costoutput": "Printing analysis 'Cost Model Analysis' for function 'test':\nCost Model: Found costs of 5 for:   %r = call i16 @llvm.fshr.i16(i16 %a, i16 %a, i16 %b)\nCost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for:   ret i16 %r"
