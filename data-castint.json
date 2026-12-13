@@ -368,9 +368,9 @@
   "lat": 1,
   "sizelat": 1,
   "size": 1,
-  "gisize": 2,
+  "gisize": 1,
   "asm": "bic v0.4h, #255, lsl #8\nret",
-  "giasm": "movi d1, #0xff00ff00ff00ff\nand v0.8b, v0.8b, v1.8b\nret",
+  "giasm": "bic v0.4h, #255, lsl #8\nret",
   "ll": "define <4 x i16> @test(<4 x i8> %a) {\n  %r = zext <4 x i8> %a to <4 x i16>\n  ret <4 x i16> %r\n}",
   "costoutput": "Printing analysis 'Cost Model Analysis' for function 'test':\nCost Model: Found costs of 1 for:   %r = zext <4 x i8> %a to <4 x i16>\nCost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for:   ret <4 x i16> %r"
  },

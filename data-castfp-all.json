@@ -9308,9 +9308,9 @@
   "lat": 1,
   "sizelat": 1,
   "size": 2,
-  "gisize": 3,
+  "gisize": 2,
   "asm": "bic v0.4h, #255, lsl #8\nucvtf v0.4h, v0.4h\nret",
-  "giasm": "movi d1, #0xff00ff00ff00ff\nand v0.8b, v0.8b, v1.8b\nucvtf v0.4h, v0.4h\nret",
+  "giasm": "bic v0.4h, #255, lsl #8\nucvtf v0.4h, v0.4h\nret",
   "ll": "define <4 x half> @test(<4 x i8> %a) {\n  %r = uitofp <4 x i8> %a to <4 x half>\n  ret <4 x half> %r\n}",
   "costoutput": "Printing analysis 'Cost Model Analysis' for function 'test':\nCost Model: Found costs of 1 for:   %r = uitofp <4 x i8> %a to <4 x half>\nCost Model: Found costs of RThru:0 CodeSize:1 Lat:1 SizeLat:1 for:   ret <4 x half> %r"
  },
